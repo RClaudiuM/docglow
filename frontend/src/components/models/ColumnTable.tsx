@@ -8,6 +8,7 @@ import { formatNumber, formatPercent } from '../../utils/formatting'
 import { ColumnTraceDrawer } from './ColumnTraceDrawer'
 import { ColumnDescription } from './ColumnDescription'
 import { badgeHasHoverDetail, badgePanelPosition, type BadgePanelPosition } from '../../utils/lineageBadge'
+import { getByColumnName } from '../../utils/columnLineageGraph'
 
 interface ColumnTableProps {
   columns: DocglowColumn[]
@@ -735,8 +736,8 @@ export function ColumnTable({ columns, columnLineage, columnDownstream, modelId,
           {columns.map((col) => {
             const isExpanded = expandedCol === col.name
             const canExpand = col.profile != null
-            const upDeps = columnLineage?.[col.name]
-            const downDeps = columnDownstream?.[col.name]
+            const upDeps = getByColumnName(columnLineage, col.name)
+            const downDeps = getByColumnName(columnDownstream, col.name)
             return (
               <tr key={col.name} id={`col-${col.name}`} className="group">
                 <td colSpan={totalCols} className="p-0">
